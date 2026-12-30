@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearMed — Multilingual Health Claim Verifier & Plain-Language Guide</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="logo-mark" aria-hidden="true">+</span>
+        <div>
+          <h1>ClearMed</h1>
+          <p id="subtitle">Fail-closed health claim checker &amp; plain-language medical guide</p>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="es">Español</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="verify" role="tab" aria-selected="true" id="tab-verify">1. Verify a Health Claim</button>
+      <button class="tab" data-tab="simplify" role="tab" aria-selected="false" id="tab-simplify">2. Plain-Language Jargon Translator</button>
+      <button class="tab" data-tab="library" role="tab" aria-selected="false" id="tab-library">3. Audited Evidence Library</button>
+    </nav>
+
+    <section id="panel-verify" class="panel active">
+      <div class="card">
+        <label for="claim-input" class="field-label" id="label-claim">Paste a health claim from social media, a group chat, or an article:</label>
+        <textarea id="claim-input" rows="4" maxlength="2000" placeholder="e.g., Antibiotics cure the common cold fast — doctors don't want you to know this 100% guaranteed cure!"></textarea>
+
+        <div class="sample-row">
+          <span class="muted" id="label-samples">Try a real-world example:</span>
+          <div class="chips" id="sample-chips"></div>
+        </div>
+
+        <div class="actions-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="pubmed-toggle" />
+            <span id="label-pubmed">Also query live NIH PubMed (optional, free, no API key)</span>
+          </label>
+          <button id="btn-verify" class="btn-primary">Check Claim</button>
+        </div>
+      </div>
+
+      <div id="verify-result" class="result-area hidden" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-simplify" class="panel">
+      <div class="card">
+        <label for="jargon-input" class="field-label" id="label-jargon">Paste complex medical text or discharge notes to translate into Grade-6 plain language:</label>
+        <textarea id="jargon-input" rows="4" maxlength="4000" placeholder="e.g., Patient presented with acute dyspnea, pyrexia, and hypertension. Prophylaxis is recommended; NSAIDs are contraindicated due to edema risk."></textarea>
+        <div class="actions-row">
+          <button id="btn-sample-jargon" class="btn-secondary">Load Sample Medical Note</button>
+          <button id="btn-simplify" class="btn-primary">Simplify to Plain Language</button>
+        </div>
+      </div>
+      <div id="simplify-result" class="result-area hidden" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-library" class="panel">
+      <div class="card">
+        <h2 id="library-heading">Audited Public-Health Evidence Base</h2>
+        <p class="muted" id="library-desc">Every entry cites WHO, CDC, NHS, FDA, NIH/MedlinePlus, or Japan MHLW. ClearMed never invents citations—claims outside this library return an explicit Fail-Closed Unverified notice.</p>
+        <div id="library-list" class="library-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>ClearMed — Built for HackTheCure 2026 (Track 2: Health Education &amp; Misinformation). Educational tool only; not medical advice. MIT License.</p>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
