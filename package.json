@@ -1,0 +1,14 @@
+{
+  "name": "clearmed",
+  "version": "1.0.0",
+  "description": "ClearMed — Fail-closed multilingual health claim verifier, misinformation red-flag detector, and plain-language medical translator built for HackTheCure 2026 (Track 2: Health Education & Misinformation).",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/clearmed.test.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
